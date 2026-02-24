@@ -74,19 +74,22 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    height: 0;
-    border-left: 170px solid transparent;
-    border-right: 170px solid transparent;
-    border-top: 130px solid #e5e7eb;
+    height: 100%;
+    background-image: url('envelope-cover.jpeg');
+    background-size: cover;
+    background-position: center;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
     transform-origin: top;
-    transition: transform 1.2s ease-in-out, z-index 1.2s;
+    transition: transform 1.2s ease-in-out, z-index 1.2s, filter 1.2s;
     z-index: 20;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
     /* En üstte */
 }
 
 .envelope.open .flap {
     transform: rotateX(180deg);
     z-index: 0;
+    filter: brightness(0.85);
     /* Açılınca en alta */
 }
 
@@ -95,11 +98,12 @@ body {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 0;
-    height: 0;
-    border-left: 170px solid transparent;
-    border-right: 170px solid transparent;
-    border-bottom: 140px solid #ffffff;
+    width: 100%;
+    height: 100%;
+    background-image: url('envelope-cover.jpeg');
+    background-size: cover;
+    background-position: center;
+    clip-path: polygon(0 100%, 50% 41%, 100% 100%);
     z-index: 10;
     /* Kağıt bunun arkasından çıkacak */
 }
@@ -121,20 +125,23 @@ body {
 .pocket-right {
     position: absolute;
     bottom: 0;
-    width: 0;
-    height: 0;
-    border-bottom: 120px solid transparent;
-    border-top: 120px solid transparent;
+    width: 100%;
+    height: 100%;
+    background-image: url('envelope-cover.jpeg');
+    background-size: cover;
+    background-position: center;
 }
 
 .pocket-left {
     left: 0;
-    border-left: 170px solid #f9fafb;
+    clip-path: polygon(0 0, 50% 50%, 0 100%);
+    filter: brightness(0.95);
 }
 
 .pocket-right {
     right: 0;
-    border-right: 170px solid #f3f4f6;
+    clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+    filter: brightness(0.90);
 }
 
 /* Kağıt */
@@ -352,26 +359,6 @@ body {
     .envelope-container {
         width: 300px;
         height: 220px;
-    }
-
-    .flap {
-        border-left-width: 150px;
-        border-right-width: 150px;
-        border-top-width: 110px;
-    }
-
-    .pocket-front {
-        border-left-width: 150px;
-        border-right-width: 150px;
-        border-bottom-width: 130px;
-    }
-
-    .pocket-left {
-        border-left-width: 150px;
-    }
-
-    .pocket-right {
-        border-right-width: 150px;
     }
 
     .letter-paper {
